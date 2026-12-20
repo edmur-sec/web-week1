@@ -9,7 +9,7 @@
 | **Date** | December 20, 2026 |
 | **Author** | Edmur_Ross |
 | **System under test** | Local training page `login_vulnerable.html` |
-| **Test environment address** | `http://127.0.0.1:8000/login.html` (data from the HTML form is received at `127.0.0.1:9000`) |
+| **Test environment address** | `http://127.0.0.1:8000/login_vulnerable.html` (data from the HTML form is received at `127.0.0.1:9000`) |
 | **Environment** | Fedora Linux, Chrome, `python3 -m http.server`, `nc`, `curl` |
 | **Method** | Manual testing; the author knows the page's source code |
 | **Scope of work** | Only the local test environment at 127.0.0.1; external systems were not affected |
@@ -43,7 +43,7 @@ In line 46, an HTML comment contains the password in plain text. The comment is 
 2. The same from the terminal:
 
 ```bash
-curl -s http://127.0.0.1:8000/login.html | grep -n '<!--'
+curl -s http://127.0.0.1:8000/login_vulnerable.html | grep -n '<!--'
 ```
 
 3. The password you found can be used to log in.
