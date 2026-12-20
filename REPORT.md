@@ -8,7 +8,7 @@
 |---|---|
 | **Date** | December 20, 2026 |
 | **Author** | Edmur_Ross |
-| **System under test** | Local training page `login.html` |
+| **System under test** | Local training page `login_vulnerable.html` |
 | **Test environment address** | `http://127.0.0.1:8000/login.html` (data from the HTML form is received at `127.0.0.1:9000`) |
 | **Environment** | Fedora Linux, Chrome, `python3 -m http.server`, `nc`, `curl` |
 | **Method** | Manual testing; the author knows the page's source code |
@@ -18,7 +18,7 @@
 
 ## Brief summary
 
-Manual testing was performed on the local training page `login.html`. Four vulnerabilities were identified: password disclosure in an HTML comment, XSS via `innerHTML`, bypass of client-side password length validation, and manipulation of the hidden `role` field. Vulnerabilities 1 and 2 were resolved on the client side. Vulnerabilities 3 and 4 cannot be mitigated using client-side measures and require server-side protection.
+Manual testing was performed on the local training page `login_vulnerable.html`. Four vulnerabilities were identified: password disclosure in an HTML comment, XSS via `innerHTML`, bypass of client-side password length validation, and manipulation of the hidden `role` field. Vulnerabilities 1 and 2 were resolved on the client side. Vulnerabilities 3 and 4 cannot be mitigated using client-side measures and require server-side protection.
 
 | # | Vulnerability | Location | Severity |
 |---|---|---|---|
