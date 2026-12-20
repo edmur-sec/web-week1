@@ -1,47 +1,50 @@
-# web-week1: «Сломай свою страницу»
+**English** | [Русский](README.ru.md)
 
-Учебный мини-проект по веб-безопасности. Страница `login.html` намеренно написана с четырьмя уязвимостями, которые затем найдены, воспроизведены и описаны в формате отчёта пентестера. Часть из них исправлена на стороне клиента, остальное объяснено как задача для сервера.
+# web-week1: “Break Your Page”
 
-> **Предупреждение.** Страница намеренно уязвима. Запускать только локально (127.0.0.1) и не размещать в интернете.
+A mini-project for learning about web security. The `login.html` page was intentionally designed with four vulnerabilities, which were then identified, reproduced, and documented in the format of a penetration tester’s report. Some of these vulnerabilities were fixed on the client side, while others require a server-side fix.
 
-## Что найдено
+> **Warning.** This page is intentionally vulnerable. Run it only locally (127.0.0.1) and do not publish it on the Internet.
 
-| № | Уязвимость | Исправлено на клиенте |
+## Vulnerabilities found
+
+| # | Vulnerability | Fixed on the client side |
 |---|---|---|
-| 1 | Раскрытие пароля в HTML-комментарии | Да |
-| 2 | XSS через `innerHTML` | Да |
-| 3 | Обход JS-проверки длины пароля | Нет (нужна проверка на сервере) |
-| 4 | Подмена скрытого поля `role` | Нет (роль определяет сервер) |
+| 1 | Password disclosure in an HTML comment | Yes |
+| 2 | XSS via `innerHTML` | Yes |
+| 3 | Bypassing the JavaScript password length check | No (needs to be verified on the server) |
+| 4 | Manipulating the hidden `role` field | No (the role is determined by the server) |
 
-Подробности, шаги воспроизведения, доказательства и рекомендации: [REPORT.md](REPORT.md).
+Details, steps to reproduce, evidence, and recommendations: [REPORT.md](REPORT.md).
 
-## Файлы
+## Files
 
-| Файл | Назначение |
+| File | Purpose |
 |---|---|
-| `login_vulnerable.html` | Уязвимая версия |
-| `login.html` | Версия с исправлениями, возможными на клиенте |
-| `styles.css` | Стили страницы |
-| `REPORT.md` | Отчёт о тестировании |
-| `screenshots/` | Доказательства к отчёту |
+| `login_vulnerable.html` | Vulnerable version |
+| `login.html` | Version with fixes that can be applied on the client side |
+| `styles.css` | Page styles |
+| `REPORT.md` | Test report (in English) |
+| `REPORT.ru.md` | Test report (in Russian) |
+| `screenshots/` | Screenshots as evidence for the report |
 
-## Как воспроизвести
+## How to reproduce the vulnerabilities
 
-Нужны Python 3, `nc` (на Fedora пакет `nmap-ncat`) и `curl`.
+You'll need Python 3, `nc` (on Fedora, the `nmap-ncat` package), and `curl`.
 
 ```bash
 git clone https://github.com/edmur-sec/web-week1.git
 cd web-week1
 
-# Терминал 1: веб-сервер только на localhost
+# Terminal 1: web server running only on localhost
 python3 -m http.server 8000 --bind 127.0.0.1
 
-# Терминал 2: слушатель, принимающий данные формы
+# Terminal 2: a listener that receives data from an HTML form
 nc -lk 127.0.0.1 9000
 ```
 
-Открыть в браузере `http://127.0.0.1:8000/login_vulnerable.html` и повторить шаги из отчёта. Данные формы уходят на `127.0.0.1:9000` и показываются в терминале со слушателем.
+Open `http://127.0.0.1:8000/login_vulnerable.html` in your browser and follow the steps in the report. The form data is sent to `127.0.0.1:9000` and displayed in the terminal running the listener.
 
-## Инструменты
+## Tools
 
 Fedora Linux, Chrome DevTools, `curl`, `grep`, `nc`, `python3 -m http.server`, Git.
