@@ -1,0 +1,16 @@
+h1 {
+  color: red;
+}
+
+p {
+  color: black;
+}
+a:link {
+  color: green;
+
+}
+
+p1 {
+  color: blue;
+   background-color: yellow;
+}
