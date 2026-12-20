@@ -2,7 +2,7 @@
 
 # web-week1: “Break Your Page”
 
-A mini-project for learning about web security. The `login.html` page was intentionally designed with four vulnerabilities, which were then identified, reproduced, and documented in the format of a penetration tester’s report. Some of these vulnerabilities were fixed on the client side, while others require a server-side fix.
+A mini-project for learning about web security. The `login_vulnerable.html` page was intentionally designed with four vulnerabilities, which were then identified, reproduced, and documented in the format of a penetration tester’s report. Some of these vulnerabilities were fixed on the client side, while others require a server-side fix.
 
 > **Warning.** This page is intentionally vulnerable. Run it only locally (127.0.0.1) and do not publish it on the Internet.
 
